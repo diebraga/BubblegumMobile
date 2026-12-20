@@ -10,6 +10,7 @@
 		3EEBB91A419A08A249FE55D9 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB884BECA62863083EDEF7D5 /* Camera.swift */; };
 		5CCA674F9EDA2983B32B827A /* Lesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CA5038A584C26664762B105 /* Lesson.swift */; };
 		7CE9BDEEE3AC9647FA650B6B /* BubblegumMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC2897A92EFBFA4377C7335 /* BubblegumMobile.swift */; };
+		A37786E35D303A16D923974E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9E3C45D0128340A791344307 /* Assets.xcassets */; };
 		C43527386EE8E865BDB2D9A8 /* Policy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2E04580BDCEDB6450DEA52 /* Policy.swift */; };
 /* End PBXBuildFile section */
 
@@ -17,6 +18,7 @@
 		2CA5038A584C26664762B105 /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lesson.swift; sourceTree = "<group>"; };
 		31E79323F986C84360D37520 /* BubblegumMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BubblegumMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3DC2897A92EFBFA4377C7335 /* BubblegumMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblegumMobile.swift; sourceTree = "<group>"; };
+		9E3C45D0128340A791344307 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AE2E04580BDCEDB6450DEA52 /* Policy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Policy.swift; sourceTree = "<group>"; };
 		DB884BECA62863083EDEF7D5 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -25,6 +27,7 @@
 		3B36CDC398734E681B79A8B2 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				9E3C45D0128340A791344307 /* Assets.xcassets */,
 				3DC2897A92EFBFA4377C7335 /* BubblegumMobile.swift */,
 				DB884BECA62863083EDEF7D5 /* Camera.swift */,
 				2CA5038A584C26664762B105 /* Lesson.swift */,
@@ -57,6 +60,7 @@
 			buildConfigurationList = AE80815D5EE151EEF23B66F9 /* Build configuration list for PBXNativeTarget "BubblegumMobile" */;
 			buildPhases = (
 				CE43C76FCE96EE41732F2A13 /* Sources */,
+				4BA9693152B2410AEC7626CC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -98,6 +102,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4BA9693152B2410AEC7626CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A37786E35D303A16D923974E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CE43C76FCE96EE41732F2A13 /* Sources */ = {

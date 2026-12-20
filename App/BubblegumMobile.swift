@@ -15,6 +15,7 @@ struct Studio: View {
     @AppStorage("size") private var fraction = 0.32
     @AppStorage("left") private var left = 0.96
     @AppStorage("top") private var top = 0.85
+    @State private var showSettings = false
     @GestureState private var drag = CGSize.zero
 
     private func refresh() {
@@ -30,7 +31,7 @@ struct Studio: View {
                     if lesson.loading { ProgressView().progressViewStyle(.linear) }
                 }
             }
-            HStack {
+            HStack(spacing: 10) {
                 Button { lesson.web.goBack() } label: { Image(systemName: "chevron.left") }
                     .accessibilityLabel("Go back")
                 Spacer()
@@ -40,27 +41,55 @@ struct Studio: View {
                     Image(systemName: camera.enabled ? "video.fill" : "video.slash")
                         .foregroundStyle(camera.enabled ? Color.mint : Color.primary)
                 }.accessibilityLabel(camera.enabled ? "Turn camera off" : "Turn camera on")
-                Menu {
-                    Toggle("Transparent background", isOn: $transparent)
-                    Picker("Camera size", selection: $fraction) {
-                        Text("Small").tag(0.24)
-                        Text("Medium").tag(0.32)
-                        Text("Large").tag(0.44)
-                    }
-                    Menu("Camera position") {
-                        Button("Top left") { left = 0.03; top = 0.02 }
-                        Button("Top right") { left = 0.97; top = 0.02 }
-                        Button("Bottom left") { left = 0.03; top = 0.98 }
-                        Button("Bottom right") { left = 0.97; top = 0.98 }
-                    }
-                    Button("Reload") { lesson.web.reload() }
-                    Button("Open Learn") { lesson.home() }
-                } label: { Image(systemName: "slider.horizontal.3") }
+                Button { showSettings = true } label: {
+                    Image(systemName: "slider.horizontal.3")
+                }
                 .accessibilityLabel("Camera and page settings")
             }
             .buttonStyle(ControlStyle())
             .padding(.horizontal, 8)
             .background(.bar)
+        }
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                Form {
+                    Section("Camera") {
+                        Button { transparent.toggle() } label: {
+                            Toggle("Transparent background", isOn: .constant(transparent))
+                                .allowsHitTesting(false)
+                                .frame(minHeight: 52)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityRepresentation {
+                            Toggle("Transparent background", isOn: $transparent)
+                        }
+                    }
+                    Section("Camera size") {
+                        choice("Small", fraction == 0.24) { fraction = 0.24 }
+                        choice("Medium", fraction == 0.32) { fraction = 0.32 }
+                        choice("Large", fraction == 0.44) { fraction = 0.44 }
+                    }
+                    Section("Camera position") {
+                        choice("Top left", left == 0.03 && top == 0.02) { left = 0.03; top = 0.02 }
+                        choice("Top right", left == 0.97 && top == 0.02) { left = 0.97; top = 0.02 }
+                        choice("Bottom left", left == 0.03 && top == 0.98) { left = 0.03; top = 0.98 }
+                        choice("Bottom right", left == 0.97 && top == 0.98) { left = 0.97; top = 0.98 }
+                    }
+                    Section("Page") {
+                        Button("Reload") { showSettings = false; lesson.web.reload() }
+                        Button("Open Learn") { showSettings = false; lesson.home() }
+                    }
+                }
+                .environment(\.defaultMinListRowHeight, 60)
+                .navigationTitle("Settings")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { showSettings = false }
+                    }
+                }
+            }
         }
         .onChange(of: camera.enabled) { refresh() }
         .onChange(of: transparent) { refresh() }
@@ -72,6 +101,20 @@ struct Studio: View {
                                                  set: { if !$0 { lesson.message = nil } })) {
             Button("OK") { lesson.message = nil }
         } message: { Text(lesson.message ?? "") }
+    }
+
+    private func choice(_ title: String, _ selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                Spacer()
+                if selected { Image(systemName: "checkmark").foregroundStyle(.tint) }
+            }
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func preview(_ size: CGSize) -> some View {
@@ -104,6 +147,12 @@ struct Studio: View {
 
 struct ControlStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.frame(minWidth: 44, minHeight: 44).opacity(configuration.isPressed ? 0.6 : 1)
+        configuration.label
+            .font(.title2)
+            .frame(width: 56, height: 56)
+            .background(.primary.opacity(configuration.isPressed ? 0.2 : 0.07),
+                        in: RoundedRectangle(cornerRadius: 16))
+            .contentShape(Rectangle())
+            .padding(.vertical, 4)
     }
 }

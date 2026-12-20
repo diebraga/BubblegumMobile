@@ -68,7 +68,10 @@ final class Camera: NSObject, @unchecked Sendable, ObservableObject, AVCaptureVi
         guard session.canAddOutput(output) else { session.removeInput(input); return false }
         session.addOutput(output)
         if let connection = output.connection(with: .video) {
-            if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
+            // Use the front sensor’s native orientation for our portrait-only frame stream.
+            let rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: nil)
+            let angle = rotation.videoRotationAngleForHorizonLevelCapture
+            if connection.isVideoRotationAngleSupported(angle) { connection.videoRotationAngle = angle }
             if connection.isVideoMirroringSupported {
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = true
