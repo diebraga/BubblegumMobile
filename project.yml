@@ -1,0 +1,25 @@
+name: BubblegumMobile
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  BubblegumMobile:
+    platform: iOS
+    type: application
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diebraga.BubblegumMobile
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSCameraUsageDescription: Show your front camera over your lesson without saving video.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Allow the Duolingo website to hear your speaking exercises.
+schemes:
+  BubblegumMobile:
+    build:
+      targets:
+        BubblegumMobile: all
